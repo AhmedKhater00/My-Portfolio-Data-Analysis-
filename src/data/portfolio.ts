@@ -1,0 +1,30 @@
+export const portfolio = {
+  name: "Rana Mostafa",
+  brand: "Rana Mostafa",
+  title: "Data Analyst · BI Developer",
+  roles: ["BI Developer", "Data Analyst", "Data Engineer"],
+  location: "Cairo, Egypt",
+  email: "rana@example.com",
+  phone: "+20 100 000 0000",
+  profileImage: "/manus-storage/public/async-images/uKwIFWlr1p9Ev0XepnHX5I/image-1.webp",
+  resumeUrl: "",
+  greeting: "Hello, I’m",
+  heroStatement: "I turn scattered data into clear decisions.",
+  summary: "I build dependable data products—from tidy pipelines and well-shaped models to dashboards that help teams see what matters, ask better questions, and move with confidence.",
+  about: "I’m a demo data professional who enjoys the full journey: understanding a business question, making its data trustworthy, and shaping the answer into an experience people can actually use. I value thoughtful modeling, calm collaboration, and clear explanations as much as the final chart.",
+  locationNote: "Available for remote collaboration",
+  demoNotice: "Fictional portfolio content for demonstration. Replace identity, sample metrics, contact details, credentials, and links before publishing.",
+  stats: [
+    { value: "12+", label: "Demo projects" },
+    { value: "4", label: "Data domains" },
+    { value: "8+", label: "Tools explored" },
+  ],
+  socials: [
+    { name: "LinkedIn", url: "https://www.linkedin.com/", handle: "Demo profile" },
+    { name: "GitHub", url: "https://github.com/", handle: "Sample repos" },
+  ],
+  freelance: [
+    { name: "Upwork", url: "https://www.upwork.com/" },
+    { name: "Mostaql", url: "https://mostaql.com/" },
+  ],
+} as const;

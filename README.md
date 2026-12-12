@@ -2,6 +2,8 @@
 
 A responsive, dark-first portfolio for a fictional data analyst / BI developer / data engineer. It follows the supplied reference's professional section flow and teal–violet visual identity while using a distinct demo identity. All metrics, contact details, employers, institutions, certificates, and URLs in the portfolio data are placeholders.
 
+**Live site:** [https://portfolio-data-analysis-ashen.vercel.app](https://portfolio-data-analysis-ashen.vercel.app)
+
 ## Run and build
 
 ```bash
@@ -21,4 +23,4 @@ The contact form is front-end-only: it validates fields and displays a local toa
 
 ## SEO and launch checklist
 
-The production build emits meaningful prerendered page HTML, title/description, social metadata, Person and WebSite JSON-LD, `robots.txt`, `sitemap.xml`, favicon, and the Webdev route manifest. The sitemap and robots file use the reserved `portfolio.example` placeholder; replace it with the verified public origin before publication. A canonical URL and absolute Open Graph URL/image are intentionally not emitted until a real public domain is configured. Replace all demo identity, metrics, credentials, sample contact points, and social destinations before public use.
+The production build emits meaningful prerendered page HTML, title/description, social metadata, canonical URL, Person and WebSite JSON-LD, `robots.txt`, `sitemap.xml`, favicon, and the Webdev route manifest. The production origin is `https://portfolio-data-analysis-ashen.vercel.app`. Replace all demo identity, metrics, credentials, sample contact points, and social destinations before presenting the portfolio as a real professional profile.

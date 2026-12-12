@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Demo placeholder only. Replace the reserved .example origin with the verified public domain before launch. -->
+<!-- Public Vercel production origin. -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://portfolio.example/</loc>
+    <loc>https://portfolio-data-analysis-ashen.vercel.app/</loc>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
   </url>

@@ -7,6 +7,7 @@ import { portfolio } from "../src/data/portfolio";
 const escapeHtml = (value: string) => value.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;").replaceAll("'", "&#39;");
 const title = `${portfolio.name} — ${portfolio.title}`;
 const description = `${portfolio.name} is a fictional demo ${portfolio.title.toLowerCase()} profile sharing sample work in business intelligence, analytics, and data engineering.`;
+const siteUrl = "https://portfolio-data-analysis-ashen.vercel.app/";
 
 const server = await createServer({ configFile: "vite.config.ts", server: { middlewareMode: true }, appType: "custom", logLevel: "error" });
 try {
@@ -27,11 +28,11 @@ try {
   const schema = {
     "@context": "https://schema.org",
     "@graph": [
-      { "@type": "Person", name: portfolio.name, jobTitle: portfolio.title, description, email: `mailto:${portfolio.email}`, address: { "@type": "PostalAddress", addressLocality: "Cairo", addressCountry: "EG" }, sameAs: portfolio.socials.map((item) => item.url) },
-      { "@type": "WebSite", name: `${portfolio.name} | Data Portfolio`, description, inLanguage: "en" },
+      { "@type": "Person", name: portfolio.name, url: siteUrl, jobTitle: portfolio.title, description, email: `mailto:${portfolio.email}`, address: { "@type": "PostalAddress", addressLocality: "Cairo", addressCountry: "EG" }, sameAs: portfolio.socials.map((item) => item.url) },
+      { "@type": "WebSite", name: `${portfolio.name} | Data Portfolio`, url: siteUrl, description, inLanguage: "en" },
     ],
   };
-  html = html.replace("</head>", `<script type="application/ld+json">${JSON.stringify(schema).replaceAll("<", "\\u003c")}</script>\n  </head>`);
+  html = html.replace("</head>", `<link rel="canonical" href="${siteUrl}" />\n    <meta property="og:url" content="${siteUrl}" />\n    <script type="application/ld+json">${JSON.stringify(schema).replaceAll("<", "\\u003c")}</script>\n  </head>`);
   await writeFile(htmlPath, html, "utf8");
   console.log("Prerendered demo portfolio markup and structured data into dist/index.html");
 } finally {

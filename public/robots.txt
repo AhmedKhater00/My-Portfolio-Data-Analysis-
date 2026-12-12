@@ -1,5 +1,5 @@
 User-agent: *
 Allow: /
 Disallow: /api/
-# Demo placeholder: replace portfolio.example with the verified public site origin before launch.
-Sitemap: https://portfolio.example/sitemap.xml
+# Public production sitemap.
+Sitemap: https://portfolio-data-analysis-ashen.vercel.app/sitemap.xml

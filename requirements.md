@@ -16,13 +16,16 @@ Create a complete, premium, responsive single-page portfolio for a demo data ana
 - Dark-first premium visual design as requested in the attached brief, retaining reference-inspired teal/mint and violet accents, ring-framed hero portrait, floating skill chips, and portfolio-first narrative.
 - Responsive from narrow phones to wide desktops; avoid horizontal overflow.
 - Semantic landmarks/headings, labelled form fields, keyboard access, visible focus states, accessible button names, useful image alt text, sufficient contrast, and reduced-motion support.
+- AOS provides one-time scroll reveals (fade-up primarily, with occasional fade-left/right), staggered lightly and refreshed for lazy or dynamically rendered content; all content remains visible if scripts fail.
+- Motion provides restrained hero entrance/stat-count and component-level hover/tap interactions; all movement respects `prefers-reduced-motion` and does not compete with AOS on the same element.
+- Certificates use an accessible Swiper carousel: autoplay every 3.5s, 800ms transition, loop only with at least three records, pause on hover, continue after manual navigation, and show 1/2/3 cards on mobile/tablet/desktop. Keep the existing clearly labeled demo records.
 
 ## Implementation
 - React, TypeScript, Vite and Tailwind CSS; reusable components and strict typing.
-- Swiper for featured work; Motion for restrained animation; Lucide icons; React Hook Form + Zod form validation; Sonner for demo-success notifications. Avoid large chart frameworks unless they materially improve the site.
+- Swiper for featured work and certificate slides; AOS for scroll reveals; Motion for restrained interaction/hero motion; Lucide icons; React Hook Form + Zod form validation; Sonner for demo-success notifications. Avoid large chart frameworks unless they materially improve the site.
 - Static site; no server, database, authentication, email service, or external submission claims.
 - Main route includes substantive HTML before client JavaScript through build-time prerendering.
-- SEO: title/description, social metadata, structured Person/WebSite data, favicon/theme color, robots.txt, sitemap.xml, route manifest. Do not invent a canonical URL until a public origin is configured.
+- SEO: title/description, social metadata, structured Person/WebSite data, favicon/theme color, robots.txt, sitemap.xml, route manifest, and canonical URL matching the confirmed production origin `https://portfolio-data-analysis-ashen.vercel.app/`.
 - Verify typecheck, production build, prerender output, development HTTP response and core interactive behavior where feasible.
 
 ## Deliverables

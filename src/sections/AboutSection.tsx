@@ -17,8 +17,8 @@ export function AboutSection() {
     <section className="section section--about" id="about" aria-labelledby="about-title">
       <div className="container">
         <div className="about-intro">
-          <Reveal className="about-copy"><SectionHeading eyebrow="A little about the approach" title="Good analysis starts with a better question." description={portfolio.about} /><a className="text-link" href="#journey">Explore my journey <ArrowUpRight size={15} /></a></Reveal>
-          <Reveal className="about-note" delay={0.08}><div className="note-icon"><Lightbulb size={21} /></div><p className="eyebrow">What makes this approach different</p><h3>“I don’t stop at the chart.”</h3><p>From a reliable data model to a thoughtful interface, each step should make the next decision clearer.</p><span className="note-index">01 <i /> 04</span></Reveal>
+          <Reveal className="about-copy" variant="fade-right"><SectionHeading eyebrow="A little about the approach" title="Good analysis starts with a better question." description={portfolio.about} /><a className="text-link" href="#journey">Explore my journey <ArrowUpRight size={15} /></a></Reveal>
+          <Reveal className="about-note" delay={0.08} variant="fade-left"><div className="note-icon"><Lightbulb size={21} /></div><p className="eyebrow">What makes this approach different</p><h3>“I don’t stop at the chart.”</h3><p>From a reliable data model to a thoughtful interface, each step should make the next decision clearer.</p><span className="note-index">01 <i /> 04</span></Reveal>
         </div>
         <div className="feature-grid">
           {differentiators.map((item, index) => {

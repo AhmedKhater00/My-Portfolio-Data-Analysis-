@@ -1,17 +1,25 @@
 import type { ReactNode } from "react";
-import { motion, useReducedMotion } from "motion/react";
 
-export function Reveal({ children, className = "", delay = 0 }: { children: ReactNode; className?: string; delay?: number }) {
-  const reduceMotion = useReducedMotion();
+type RevealVariant = "fade-up" | "fade-left" | "fade-right";
+
+interface RevealProps {
+  children: ReactNode;
+  className?: string;
+  /** Existing call sites express delay in seconds; AOS consumes milliseconds. */
+  delay?: number;
+  variant?: RevealVariant;
+}
+
+export function Reveal({ children, className = "", delay = 0, variant = "fade-up" }: RevealProps) {
+  const delayMs = Math.min(Math.max(Math.round(delay * 1000), 0), 260);
+
   return (
-    <motion.div
+    <div
       className={className}
-      initial={false}
-      whileInView={reduceMotion ? undefined : { opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.16 }}
-      transition={{ duration: 0.5, delay, ease: [0.22, 1, 0.36, 1] }}
+      data-aos={variant}
+      data-aos-delay={delayMs}
     >
       {children}
-    </motion.div>
+    </div>
   );
 }

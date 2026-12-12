@@ -26,6 +26,41 @@ export default function App() {
     window.localStorage.setItem("portfolio-theme", theme);
   }, [theme]);
 
+  useEffect(() => {
+    let cancelled = false;
+    let observer: MutationObserver | null = null;
+    let refreshFrame = 0;
+
+    void import("aos").then(({ default: AOS }) => {
+      if (cancelled) return;
+
+      AOS.init({
+        duration: 780,
+        easing: "ease-out-cubic",
+        offset: 110,
+        once: true,
+        mirror: false,
+        disableMutationObserver: true,
+      });
+
+      const root = document.getElementById("root");
+      if (!root) return;
+
+      observer = new MutationObserver(() => {
+        if (refreshFrame) window.cancelAnimationFrame(refreshFrame);
+        refreshFrame = window.requestAnimationFrame(() => AOS.refreshHard());
+      });
+      observer.observe(root, { childList: true, subtree: true });
+      AOS.refreshHard();
+    }).catch(() => undefined);
+
+    return () => {
+      cancelled = true;
+      observer?.disconnect();
+      if (refreshFrame) window.cancelAnimationFrame(refreshFrame);
+    };
+  }, []);
+
   return <div className="site-shell" data-theme={theme}>
     <a className="skip-link" href="#main-content">Skip to content</a>
     <Navbar theme={theme} onToggleTheme={() => setTheme((current) => current === "dark" ? "light" : "dark")} />

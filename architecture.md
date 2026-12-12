@@ -13,8 +13,8 @@ Source: [Sara Eldamarany · BI Developer portfolio](https://saraeldamarany.githu
 - **Palette:** `--bg: #080d18`, `--surface: #0d1525`, `--surface-raised: #111d30`, `--line: rgba(143, 166, 193, .16)`, `--text: #eef4fb`, `--muted: #93a3b8`, `--teal: #18b7a5`, `--teal-soft: #8adfd3`, `--violet: #7868ff`.
 - **Layout paradigm:** Centered editorial canvas with a two-column hero, asymmetric right-side portrait composition, full-width section chapters, and a responsive project grid; timeline and project work carry more visual weight than generic metrics.
 - **Signature elements:** A ring-framed portrait with teal/violet atmospheric glow; fine, dotted data-grid texture; small floating capability cards echoing the reference's hero chips.
-- **Interaction philosophy:** Functional section navigation, project filtering, responsive menu, carousel controls, and validated demo form; tactile hover/focus feedback without hiding content.
-- **Animation:** Short opacity/translate reveals and small image/card lift; no scroll hijacking or expensive background animation; disable nonessential movement under `prefers-reduced-motion`.
+- **Interaction philosophy:** Functional section navigation, project filtering, responsive menu, accessible carousel controls, and validated demo form; tactile hover/focus feedback without hiding content.
+- **Animation:** AOS owns one-time opacity/translate scroll reveals (fade-up first, selective horizontal fades) with a single React lifecycle initializer and refresh for dynamic content. Motion owns hero/stat entrances and local card/button/social interactions on separate elements. Keep stagger delays short, avoid layout animation, and disable nonessential movement under `prefers-reduced-motion`.
 - **Typography system:** Space Grotesk for expressive display headings, Manrope for legible interface/body copy, with system sans fallbacks and `font-display: swap`.
 - **Brand essence:** A practical data builder who turns fragmented signals into decisions; precise, curious, dependable.
 - **Brand voice:** Clear, specific, confident. Example lines: “From raw data to decisions people can trust.” “Explore the work behind the numbers.”
@@ -26,8 +26,8 @@ Source: [Sara Eldamarany · BI Developer portfolio](https://saraeldamarany.githu
 - Static one-route portfolio with semantic HTML and reusable components; no backend or database.
 - Project facts live in focused TypeScript files under `src/data/`; layout and interactions live under `src/components/` and `src/sections/`.
 - `scripts/prerender.ts` uses Vite's SSR module loader and React's `renderToString` after client compilation to create meaningful HTML in `dist/index.html` for crawlers.
-- Swiper powers the featured-project strip; React Hook Form + Zod validate the demo-only contact form; Sonner reports local demo submission; Motion handles restrained reveals.
-- SEO includes useful initial HTML, metadata, structured data, favicon, robots.txt, sitemap.xml and the Webdev route manifest. No unconfigured canonical origin is invented.
+- Swiper powers the featured-project strip and responsive, autoplaying certificates carousel (Autoplay, Navigation, Pagination and A11y modules); React Hook Form + Zod validate the demo-only contact form; Sonner reports local demo submission. AOS is initialized after mount and refreshed after DOM additions; its CSS is imported at the client entry and the prerender remains visible without JavaScript. Motion 15 handles local interactions and animated hero statistics, wrapped in user reduced-motion configuration.
+- SEO includes useful initial HTML, metadata, structured data, favicon, robots.txt, sitemap.xml and the Webdev route manifest. The canonical and sitemap origin is the confirmed Vercel domain `https://portfolio-data-analysis-ashen.vercel.app/`.
 
 ## Project structure
 ```text

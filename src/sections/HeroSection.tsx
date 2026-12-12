@@ -1,34 +1,75 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { animate as animateNumber, motion, stagger, useAnimate, useInView, useReducedMotion } from "motion/react";
 import { ArrowDown, ArrowRight, ArrowUpRight, Database, GraduationCap, Sparkles, Workflow } from "lucide-react";
 import { FaGithub, FaLinkedinIn } from "react-icons/fa";
 import { portfolio } from "../data/portfolio";
 
+function AnimatedStat({ value, label }: { value: string; label: string }) {
+  const valueRef = useRef<HTMLElement | null>(null);
+  const isInView = useInView(valueRef, { once: true, amount: 0.75 });
+  const reduceMotion = useReducedMotion();
+
+  useEffect(() => {
+    const element = valueRef.current;
+    const match = /^([^\d]*)([\d,]+)(.*)$/.exec(value);
+    if (!element || !isInView || !match || reduceMotion) return;
+
+    const [, prefix, rawNumber, suffix] = match;
+    const target = Number(rawNumber.replaceAll(",", ""));
+    if (!Number.isFinite(target)) return;
+
+    const controls = animateNumber(0, target, {
+      duration: 0.9,
+      ease: [0.22, 1, 0.36, 1],
+      onUpdate: (current) => {
+        element.textContent = `${prefix}${Math.round(current).toLocaleString()}${suffix}`;
+      },
+    });
+    return () => controls.stop();
+  }, [isInView, reduceMotion, value]);
+
+  return <div className="hero-stat"><motion.strong ref={valueRef}>{value}</motion.strong><span>{label}</span></div>;
+}
+
 export function HeroSection() {
   const [roleIndex, setRoleIndex] = useState(0);
+  const [scope, animate] = useAnimate();
+  const reduceMotion = useReducedMotion();
+
+  useEffect(() => {
+    if (reduceMotion) return;
+    const controls = animate("[data-hero-step]", { opacity: [0, 1], y: [12, 0] }, {
+      duration: 0.65,
+      delay: stagger(0.055, { startDelay: 0.04 }),
+      ease: [0.22, 1, 0.36, 1],
+    });
+    return () => controls.stop();
+  }, [animate, reduceMotion]);
+
   useEffect(() => {
     const timer = window.setInterval(() => setRoleIndex((index) => (index + 1) % portfolio.roles.length), 2800);
     return () => window.clearInterval(timer);
   }, []);
 
   return (
-    <section className="hero-section" id="home" aria-labelledby="hero-title">
+    <section ref={scope} className="hero-section" id="home" aria-labelledby="hero-title">
       <div className="hero-grid container">
         <div className="hero-copy">
-          <div className="demo-pill"><span className="status-dot" /> Demo profile · Data &amp; analytics</div>
-          <p className="hero-greeting">{portfolio.greeting}</p>
-          <h1 id="hero-title">{portfolio.name.split(" ")[0]} <span>{portfolio.name.split(" ").slice(1).join(" ")}</span></h1>
-          <div className="hero-role"><span className="role-accent">{portfolio.roles[roleIndex]}</span><span className="role-divider">/</span><span>{portfolio.title}</span></div>
-          <p className="hero-lede">{portfolio.heroStatement} <span>{portfolio.summary}</span></p>
-          <div className="hero-meta">
+          <div className="demo-pill" data-hero-step><span className="status-dot" /> Demo profile · Data &amp; analytics</div>
+          <p className="hero-greeting" data-hero-step>{portfolio.greeting}</p>
+          <h1 id="hero-title" data-hero-step>{portfolio.name.split(" ")[0]} <span>{portfolio.name.split(" ").slice(1).join(" ")}</span></h1>
+          <div className="hero-role" data-hero-step><span className="role-accent">{portfolio.roles[roleIndex]}</span><span className="role-divider">/</span><span>{portfolio.title}</span></div>
+          <p className="hero-lede" data-hero-step>{portfolio.heroStatement} <span>{portfolio.summary}</span></p>
+          <div className="hero-meta" data-hero-step>
             <span><GraduationCap size={16} /> Information Systems · demo graduate</span>
             <span><Workflow size={15} /> Analytics &amp; data products</span>
           </div>
-          <div className="hero-actions">
-            <a className="button button--primary" href="#projects">Explore projects <ArrowRight size={16} /></a>
-            <a className="button button--quiet" href="#contact">Contact me <ArrowUpRight size={16} /></a>
+          <div className="hero-actions" data-hero-step>
+            <motion.a className="button button--primary" href="#projects" whileHover={{ y: -2 }} whileTap={{ scale: 0.98 }} transition={{ duration: 0.2 }}>Explore projects <ArrowRight size={16} /></motion.a>
+            <motion.a className="button button--quiet" href="#contact" whileHover={{ y: -2 }} whileTap={{ scale: 0.98 }} transition={{ duration: 0.2 }}>Contact me <ArrowUpRight size={16} /></motion.a>
           </div>
-          <div className="hero-socials" aria-label="Demo social links">
-            {portfolio.socials.map((social) => <a key={social.name} href={social.url} target="_blank" rel="noreferrer" aria-label={`${social.name} demo destination`} title={`${social.name} · demo destination`}>{social.name === "GitHub" ? <FaGithub size={17} /> : <FaLinkedinIn size={17} />}<span>{social.name}</span></a>)}
+          <div className="hero-socials" aria-label="Demo social links" data-hero-step>
+            {portfolio.socials.map((social) => <a key={social.name} href={social.url} target="_blank" rel="noreferrer" aria-label={`${social.name} demo destination`} title={`${social.name} · demo destination`}><motion.span aria-hidden="true" whileHover={{ rotate: -6, scale: 1.12 }} transition={{ duration: 0.18 }}>{social.name === "GitHub" ? <FaGithub size={17} /> : <FaLinkedinIn size={17} />}</motion.span><span>{social.name}</span></a>)}
             <span className="social-note">Sample links · replace before launch</span>
           </div>
         </div>
@@ -49,7 +90,7 @@ export function HeroSection() {
       </div>
       <div className="hero-bottom container">
         <div className="hero-stats" aria-label="Sample portfolio highlights">
-          {portfolio.stats.map((stat) => <div className="hero-stat" key={stat.label}><strong>{stat.value}</strong><span>{stat.label}</span></div>)}
+          {portfolio.stats.map((stat) => <AnimatedStat key={stat.label} value={stat.value} label={stat.label} />)}
         </div>
         <a href="#about" className="scroll-cue"><span>Scroll to explore</span><ArrowDown size={15} /></a>
       </div>

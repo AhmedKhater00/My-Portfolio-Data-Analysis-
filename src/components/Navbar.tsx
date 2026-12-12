@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { motion } from "motion/react";
 import { ArrowUpRight, BarChart3, Menu, Moon, Sun, X } from "lucide-react";
 import { portfolio } from "../data/portfolio";
 
@@ -36,13 +37,13 @@ export function Navbar({ theme, onToggleTheme }: { theme: "dark" | "light"; onTo
         </button>
         <div className={`nav-menu${menuOpen ? " nav-menu--open" : ""}`} id="primary-menu">
           <div className="nav-links">
-            {links.map((link) => <a key={link.id} href={`#${link.id}`} onClick={closeMenu} className={active === link.id ? "is-active" : ""} aria-current={active === link.id ? "location" : undefined}>{link.label}</a>)}
+            {links.map((link) => <motion.a key={link.id} href={`#${link.id}`} onClick={closeMenu} className={active === link.id ? "is-active" : ""} aria-current={active === link.id ? "location" : undefined} whileHover={{ y: -1 }} transition={{ duration: 0.16 }}>{link.label}</motion.a>)}
           </div>
           <div className="nav-actions">
             <button className="icon-button theme-toggle" type="button" onClick={onToggleTheme} aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} theme`} title={`Switch to ${theme === "dark" ? "light" : "dark"} theme`}>
               {theme === "dark" ? <Sun size={17} /> : <Moon size={17} />}
             </button>
-            <a href="#contact" className="button button--small button--primary nav-cta" onClick={closeMenu}>Hire Me <ArrowUpRight size={15} /></a>
+            <motion.a href="#contact" className="button button--small button--primary nav-cta" onClick={closeMenu} whileHover={{ y: -2 }} whileTap={{ scale: 0.98 }} transition={{ duration: 0.2 }}>Hire Me <ArrowUpRight size={15} /></motion.a>
           </div>
         </div>
       </nav>

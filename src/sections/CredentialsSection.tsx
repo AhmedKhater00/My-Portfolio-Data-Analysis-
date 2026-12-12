@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { motion, useReducedMotion } from "motion/react";
 import { ArrowUpRight, Award, BookOpen, Check, GraduationCap, X } from "lucide-react";
-import { A11y, Autoplay, Navigation, Pagination } from "swiper/modules";
+import { A11y, Autoplay, Keyboard, Navigation, Pagination } from "swiper/modules";
 import { Swiper, SwiperSlide } from "swiper/react";
 import type { Swiper as SwiperInstance } from "swiper";
 import { certificates, education } from "../data/credentials";
@@ -94,7 +94,7 @@ export function CredentialsSection() {
         <Reveal><div className="certificates-heading"><SectionHeading eyebrow="Proof of learning · demo" title="Certificates & credentials." description="Sample credential cards that are intentionally marked as demo records." /><span className="certificate-count"><Award size={15} /> {certificates.length.toString().padStart(2, "0")} sample records</span></div></Reveal>
         <Swiper
           className="certificate-swiper"
-          modules={[Autoplay, Navigation, Pagination, A11y]}
+          modules={[Autoplay, Navigation, Pagination, Keyboard, A11y]}
           slidesPerView={1}
           spaceBetween={16}
           speed={800}
@@ -102,14 +102,10 @@ export function CredentialsSection() {
           autoplay={reduceMotion ? false : { delay: 3500, disableOnInteraction: false, pauseOnMouseEnter: true, waitForTransition: true }}
           navigation
           pagination={{ clickable: true }}
+          keyboard={{ enabled: true, onlyInViewport: true }}
           a11y={{ enabled: true, prevSlideMessage: "Previous certificate", nextSlideMessage: "Next certificate", paginationBulletMessage: "Go to certificate {{index}}" }}
           breakpoints={{ 640: { slidesPerView: 2, spaceBetween: 18 }, 1024: { slidesPerView: 3, spaceBetween: 22 } }}
           onSwiper={(swiper) => { swiperRef.current = swiper; }}
-          onKeyDown={(event) => {
-            if (event.target !== event.currentTarget) return;
-            if (event.key === "ArrowLeft") { event.preventDefault(); swiperRef.current?.slidePrev(); }
-            if (event.key === "ArrowRight") { event.preventDefault(); swiperRef.current?.slideNext(); }
-          }}
           role="region"
           aria-roledescription="carousel"
           aria-label="Sample certificates carousel"

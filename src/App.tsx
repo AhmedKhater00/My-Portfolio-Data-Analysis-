@@ -21,13 +21,14 @@ const THEME_KEY = "portfolio-theme";
 type Theme = "dark" | "light";
 
 function getInitialTheme(): Theme {
+  if (typeof window === "undefined") return "dark";
   try {
     const saved = window.localStorage.getItem(THEME_KEY);
     if (saved === "light" || saved === "dark") return saved;
   } catch {
-    // localStorage مش متاح (مثلاً private mode)
+    // localStorage مش متاح
   }
-  return "dark"; // الافتراضي
+  return "dark";
 }
 
 function ContactFallback() {

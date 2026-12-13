@@ -31,9 +31,11 @@ export function Navbar({
   const [active, setActive] = useState("home");
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const [entered, setEntered] = useState(
-    () => !document.documentElement.classList.contains("is-loading"),
-  );
+ const [entered, setEntered] = useState(
+  () =>
+    typeof document === "undefined" ||
+    !document.documentElement.classList.contains("is-loading"),
+);
   const headerRef = useRef<HTMLElement | null>(null);
   const reduceMotion = useReducedMotion();
 

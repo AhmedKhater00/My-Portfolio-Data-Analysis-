@@ -1,4 +1,8 @@
-export type ProjectCategory = "BI & Dashboards" | "Data Engineering" | "Analytics & AI" | "Databases";
+export type ProjectCategory =
+  | "BI & Dashboards"
+  | "Data Engineering"
+  | "Analytics & AI"
+  | "Databases";
 export type PreviewKind = "bars" | "line" | "flow" | "donut" | "grid";
 
 export interface ProjectMetric {
@@ -34,6 +38,7 @@ export interface JourneyItem {
 export interface SkillItem {
   name: string;
   level: string;
+  proficiency: number;
 }
 
 export interface SkillGroup {
@@ -42,6 +47,13 @@ export interface SkillGroup {
   description: string;
   icon: string;
   skills: SkillItem[];
+}
+
+export interface ToolItem {
+  id: string;
+  name: string;
+  description: string;
+  icon: string;
 }
 
 export interface EducationItem {

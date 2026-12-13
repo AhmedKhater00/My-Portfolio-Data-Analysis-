@@ -3,7 +3,6 @@ import { createRoot, hydrateRoot } from "react-dom/client";
 import { MotionConfig } from "motion/react";
 import { Toaster } from "sonner";
 import App from "./App";
-import "aos/dist/aos.css";
 import "./styles/index.css";
 
 const rootElement = document.getElementById("root");

@@ -1,4 +1,4 @@
-import MyImage from "../../public/images/MyPhoto.webp"
+
 export const portfolio = {
   name: "Ahmed Khater",
   brand: "Ahmed Khater",
@@ -13,7 +13,7 @@ export const portfolio = {
   email: "ahmedaakhater@gmail.com",
   phone: "+20 155 538 4472",
   profileImage:
-    MyImage,
+   "/public/images/MyPhoto.webp",
   resumeUrl: "",
   greeting: "Hello, I’m",
   heroStatement: "I turn scattered data into clear decisions.",

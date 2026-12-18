@@ -20,7 +20,7 @@ export function JourneySection() {
           <SectionHeading
             eyebrow="The path so far"
             title="A career built one useful answer at a time."
-            description="A sample timeline of the experience, practice, and learning behind the work."
+            description="A timeline of the experience, practice, and learning behind the work."
           />
         </Reveal>
         <div className="timeline">
@@ -46,7 +46,7 @@ export function JourneySection() {
                     >
                       {item.current ? (
                         <>
-                          <i /> Current demo role
+                          <i /> Current role
                         </>
                       ) : (
                         item.kind

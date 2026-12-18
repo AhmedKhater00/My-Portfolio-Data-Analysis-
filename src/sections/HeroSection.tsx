@@ -19,11 +19,14 @@ import {
 import { FaGithub, FaLinkedinIn } from "react-icons/fa";
 import { portfolio } from "../data/portfolio";
 
-const animatedRoles = [
-  "Data Analyst",
-  "BI Developer",
-  "Data Engineer",
-] as const;
+// الأدوار بتيجي من ملف الـ portfolio مباشرة
+const animatedRoles: readonly string[] = portfolio.roles;
+
+// أطول دور، بيستخدم لحجز العرض عشان الـ layout ما يهتزش وإنت بتكتب
+const longestRole = animatedRoles.reduce(
+  (longest, role) => (role.length > longest.length ? role : longest),
+  "",
+);
 
 function AnimatedStat({ value, label }: { value: string; label: string }) {
   const valueRef = useRef<HTMLElement | null>(null);
@@ -63,6 +66,12 @@ export function HeroSection() {
   const [announcedRole, setAnnouncedRole] = useState<string>(animatedRoles[0]);
   const [scope, animate] = useAnimate();
   const reduceMotion = useReducedMotion();
+
+  // عنوان الـ hero: لو مفيش title في الداتا بنبنيه من أول دورين
+  const heroTitle =
+    "title" in portfolio && portfolio.title
+      ? portfolio.title
+      : animatedRoles.slice(0, 2).join(" · ");
 
   useEffect(() => {
     if (reduceMotion) return;
@@ -127,7 +136,7 @@ export function HeroSection() {
       <div className="hero-grid container">
         <div className="hero-copy">
           <div className="demo-pill" data-hero-step>
-            <span className="status-dot" /> Demo profile · Data &amp; analytics
+            <span className="status-dot" /> Profile · Data &amp; analytics
           </div>
           <p className="hero-greeting" data-hero-step>
             {portfolio.greeting}
@@ -141,20 +150,19 @@ export function HeroSection() {
               <span className="role-current">
                 {reduceMotion ? animatedRoles[0] : typedRole}
               </span>
-              <span className="role-measure">Data Engineer</span>
+              <span className="role-measure">{longestRole}</span>
             </span>
             <span className="sr-only" aria-live="polite" aria-atomic="true">
               {announcedRole}
             </span>
-            <span className="role-divider">/</span>
-            <span>{portfolio.title}</span>
+            
           </div>
           <p className="hero-lede" data-hero-step>
             {portfolio.heroStatement} <span>{portfolio.summary}</span>
           </p>
           <div className="hero-meta" data-hero-step>
             <span>
-              <GraduationCap size={16} /> Information Systems · demo graduate
+              <GraduationCap size={16} /> Electrical & Control Engineer · graduate
             </span>
             <span>
               <Workflow size={15} /> Analytics &amp; data products
@@ -208,9 +216,7 @@ export function HeroSection() {
                 <span>{social.name}</span>
               </a>
             ))}
-            <span className="social-note">
-              Sample links · replace before launch
-            </span>
+        
           </div>
         </div>
         <div
@@ -268,10 +274,7 @@ export function HeroSection() {
               <small>Reliable by design</small>
             </span>
           </div>
-          <div className="hero-visual-caption">
-            <span className="caption-line" />A sample profile, built around the
-            work
-          </div>
+        
         </div>
       </div>
       <div className="hero-bottom container">

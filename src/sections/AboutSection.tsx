@@ -42,6 +42,8 @@ const differentiators = [
     title: "Clear collaboration",
     copy: "Document choices and explain trade-offs so teams can confidently use the result.",
   },
+
+
 ];
 
 export function AboutSection() {

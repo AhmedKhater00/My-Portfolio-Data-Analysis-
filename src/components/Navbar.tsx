@@ -138,8 +138,7 @@ export function Navbar({
             <BarChart3 size={19} strokeWidth={2.4} />
           </motion.span>
           <span>
-            {portfolio.brand.split(" ")[0]}
-            <b>.</b>
+            {portfolio.brand}
           </span>
         </a>
         <button

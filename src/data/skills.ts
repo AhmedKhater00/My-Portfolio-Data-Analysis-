@@ -54,18 +54,6 @@ export const skillGroups: SkillGroup[] = [
     ],
   },
   {
-    id: "languages",
-    title: "Programming Languages",
-    description: "Practical code for analysis, automation, and integration.",
-    icon: "Code2",
-    skills: [
-      { name: "Python", level: "Advanced", proficiency: 88 },
-      { name: "SQL", level: "Advanced", proficiency: 86 },
-      { name: "TypeScript", level: "Working", proficiency: 62 },
-      { name: "Bash", level: "Working", proficiency: 60 },
-    ],
-  },
-  {
     id: "tools",
     title: "Tools & Technologies",
     description: "A toolkit chosen to make data workflows easy to maintain.",

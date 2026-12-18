@@ -2,29 +2,30 @@ import type { JourneyItem } from "./types";
 
 export const journey: JourneyItem[] = [
   {
-    period: "2025 — Present",
+    period: "2026 — Present",
     role: "BI & Data Analyst",
-    organization: "Northstar Labs · Demo role",
+    organization: "Telecom Egypt (WE)",
     kind: "Professional experience",
     description:
-      "Turning operational questions into reliable reporting, reusable models, and clear next steps for cross-functional teams.",
+      "Turning wholesale and retail operational questions into reliable reporting, reusable models, and clear next steps for cross-functional teams.",
     highlights: [
       "Owned reporting from source review through stakeholder handoff.",
       "Created reusable metric definitions and dashboard patterns.",
-      "Partnered with operations and finance on decision-ready analysis.",
+      "Partnered with department heads across international traffic, roaming, and collections on decision-ready analysis.",
     ],
     tools: ["Power BI", "SQL", "Python", "dbt"],
     current: true,
   },
   {
-    period: "2024 — 2025",
+    period: "2025",
     role: "Analytics Associate",
-    organization: "Harbor & Pine · Demo role",
+    organization: "Z2DATA",
     kind: "Contract project",
     description:
-      "Supported a small retail team with a cleaner sales model, weekly performance views, and a practical inventory review cadence.",
+      "Turning electronic component and supplier data into clear dashboards and early supply-risk signals for sourcing and procurement teams.",
     highlights: [
-      "Unified order and product extracts into a consistent reporting layer.",
+      "Analyzed electronic component and supplier data to support sourcing, procurement, and supply chain strategy.",
+      "Monitored supplier KPIs including lead time, product lifecycle status, and part availability to safeguard supply continuity and reduce risk.",
       "Reduced recurring spreadsheet preparation through repeatable queries.",
     ],
     tools: ["Excel", "SQL Server", "Power BI"],
@@ -32,7 +33,7 @@ export const journey: JourneyItem[] = [
   {
     period: "2024",
     role: "Data Engineering Foundations",
-    organization: "Open Data Fellowship · Demo training",
+    organization: "Ministry of Communications and Information Technology",
     kind: "Professional training",
     description:
       "Hands-on work with relational design, transformation patterns, orchestration basics, and data quality practices.",
@@ -43,16 +44,17 @@ export const journey: JourneyItem[] = [
     tools: ["Python", "PostgreSQL", "Airflow", "Git"],
   },
   {
-    period: "2020 — 2024",
-    role: "B.Sc. Information Systems",
-    organization: "Cairo Institute of Technology · Demo institution",
+    period: "2018 — 2022",
+    role: "B.Sc. Electrical and Control Engineering ",
+    organization: "Benha University",
     kind: "Education",
     description:
       "A foundation in databases, programming, statistics, systems analysis, and communicating technical work.",
     highlights: [
-      "Capstone focused on decision support and data visualization.",
-      "Contributed to peer learning and student technology events.",
+      "Analyzed a 3-DOF rotational robot arm (kinematics and joint motion simulation) and applied Fourier analysis and filtering techniques in signal analysis coursework.",
+      "Studied artificial intelligence fundamentals and applied intelligent optimization algorithms to engineering problems.",
+      "Modeled a grid-connected PV system and optimized its performance using Genetic Algorithm and Grey Wolf Optimizer, comparing convergence speed and results under varying conditions.",
     ],
-    tools: ["SQL", "Python", "Statistics", "Systems design"],
+    tools: ["MATLAB · Simulink", "Genetic Algorithm", "Grey Wolf Optimizer", "Robotics", "Network Analysis", "AI"],
   },
 ];

@@ -17,7 +17,7 @@ const roleSummary = portfolio.roles.slice(0, 2).join(" · ");
 
 const title = `${portfolio.name} — ${roleSummary}`;
 const description = `${portfolio.name} is a fictional demo ${roleSummary.toLowerCase()} profile sharing sample work in business intelligence, analytics, and data engineering.`;
-const siteUrl = "https://portfolio-data-analysis-ashen.vercel.app/";
+const siteUrl = "https://my-portfolio-data-analysis-green.vercel.app/";
 
 const server = await createServer({
   configFile: "vite.config.ts",

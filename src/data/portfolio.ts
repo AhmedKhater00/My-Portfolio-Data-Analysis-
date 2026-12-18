@@ -12,7 +12,7 @@ export const portfolio = {
   email: "ahmedaakhater@gmail.com",
   phone: "+20 155 538 4472",
   profileImage:
-    "../../public/images/MyPhoto.jpeg",
+    "../../public/images/MyPhoto.webp",
   resumeUrl: "",
   greeting: "Hello, I’m",
   heroStatement: "I turn scattered data into clear decisions.",
